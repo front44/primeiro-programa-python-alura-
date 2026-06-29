@@ -1,43 +1,54 @@
 import os
 
-restaurantes = ['pizza', 'sushi']
+restaurantes = [{'nome':'piticos', 'categoria':'acaiteria', 'ativo':True},
+                {'nome':'santaplata', 'categoria':'restaurante', 'ativo': False}, 
+                {'nome':'dujuca', 'categoria':'padaria', 'ativo':True}]
 
 def exibir_nome_do_programa():
     print('🅂🄰🄱🄾🅁 🄴🅇🄿🅁🄴🅂🅂')
 
 def exibir_menu():
+    os.system("clear")
     print('1. cadastrar restaurantes')
     print('2. listar restaurantes')
     print('3. Ativar restaurantes:')
     print('4. Sair:\n')
 
 def finalizar_app():
-    os.system("clear")
-    print("Finalizando o app\n")
+    exibir_subtitulo("Finalizando o app")
+
+def voltar_ao_menu_principal():
+    input('\ndigite uma tecla para voltar ao menu principal\n')
+    main()
 
 def opcao_invalida():
     print('opção invalida!\n')
-    input('digite uma tecla para voltar ao menu principal\n')
-    main()
+    voltar_ao_menu_principal()
+
+def exibir_subtitulo(texto):
+    os.system('clear')
+    print(texto)
+    print()
 
 def cadastrar_restaurante():
-    os.system('clear')
-    print('Cadastro de novos restaurantes\n')
+    exibir_subtitulo('Cadastro de novos restaurantes')
     nome_do_restaurante = input('Digite o nome do restaurante que deseja cadastrar: ')
-    restaurantes.append(nome_do_restaurante)
+    categoria_do_restaurante = input(f'Digite a categoria do restaurante {nome_do_restaurante}: ')
+    dados_do_restaurante = {'nome':nome_do_restaurante, 'categoria':categoria_do_restaurante, 'ativo':False}
+    restaurantes.append(dados_do_restaurante)
     print(f'\nnome do restaurante {nome_do_restaurante} foi cadastrado com sucesso!\n')
-    input('digite uma tecla para voltar ao menu principal\n')
-    os.system('clear')
-    main()
+    voltar_ao_menu_principal()
 
 def listar_restaurantes():
-    os.system('clear')
-    print('Listando restaurantes\n')
+    exibir_subtitulo('Listando restaurantes')
+
     for restaurante in restaurantes:
-        print(f'-{restaurante}')
-    input('\ndigite uma tecla para voltar ao menu principal\n')
-    os.system('clear')
-    main()
+        nome_restaurante = restaurante['nome']
+        categoria = restaurante['categoria']
+        ativo = restaurante['ativo']
+        print(f'- {nome_restaurante} | {categoria} | {ativo}')
+
+    voltar_ao_menu_principal()
 
 def escolher_opcao():
     try:
