@@ -28,7 +28,7 @@ def opcao_invalida():
 
 def exibir_subtitulo(texto):
     os.system('clear')
-    linha = '=' * len(texto) 
+    linha = '*' * len(texto) 
     print(linha)
     print(texto)
     print(linha)
