@@ -5,13 +5,14 @@ restaurantes = [{'nome':'piticos', 'categoria':'acaiteria', 'ativo':True},
                 {'nome':'dujuca', 'categoria':'padaria', 'ativo':True}]
 
 def exibir_nome_do_programa():
-    print('🅂🄰🄱🄾🅁 🄴🅇🄿🅁🄴🅂🅂')
+    os.system("clear")
+    print('𝓟𝓡𝓞𝓙𝓔𝓣𝓞 𝓢𝓐𝓑𝓞𝓡\n')
 
 def exibir_menu():
-    os.system("clear")
+    exibir_nome_do_programa()
     print('1. cadastrar restaurantes')
     print('2. listar restaurantes')
-    print('3. Ativar restaurantes:')
+    print('3. Ativar/destivar restaurantes:')
     print('4. Sair:\n')
 
 def finalizar_app():
@@ -27,7 +28,10 @@ def opcao_invalida():
 
 def exibir_subtitulo(texto):
     os.system('clear')
+    linha = '=' * len(texto) 
+    print(linha)
     print(texto)
+    print(linha)
     print()
 
 def cadastrar_restaurante():
@@ -45,22 +49,37 @@ def listar_restaurantes():
     for restaurante in restaurantes:
         nome_restaurante = restaurante['nome']
         categoria = restaurante['categoria']
-        ativo = restaurante['ativo']
+        ativo = 'ativado' if restaurante['ativo'] else 'desativado'
         print(f'- {nome_restaurante} | {categoria} | {ativo}')
 
     voltar_ao_menu_principal()
 
+def alternar_estado_restaurante():
+    exibir_subtitulo('Alterando estado do restaurante')
+    nome_restaurante = input('Digite o nome do restaurante que deseja alterar o estado: ')
+    restaurante_existente = False
+    
+    for restaurante in restaurantes:
+        if nome_restaurante == restaurante['nome']:
+            restaurante_existente = True
+            restaurante['ativo'] = not restaurante['ativo']
+            texto = f'O restaurante {nome_restaurante} foi ativado!\n' if restaurante['ativo'] else f'o restaurante {nome_restaurante}, foi desativado!\n'
+            print(texto)
+    if not restaurante_existente :
+        print('\nrestaurante nao encontrado')
+
+    voltar_ao_menu_principal()
+    
 def escolher_opcao():
     try:
         opcao_escolhida = int(input('Escolha uma opção: '))
         print(f'Voce escolheu a opção {opcao_escolhida}')
-
         if opcao_escolhida == 1 :
-            cadastrar_restaurante()
+           cadastrar_restaurante()
         elif opcao_escolhida == 2:
             listar_restaurantes()
         elif opcao_escolhida == 3:
-            print('ativar restaurante')
+            alternar_estado_restaurante()
         elif opcao_escolhida == 4:
             finalizar_app()
         else:
